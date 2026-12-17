@@ -3,6 +3,7 @@ package com.example.store.service;
 import com.example.store.entities.store.*;
 import com.example.store.repositories.StoreRepository;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +24,7 @@ public class StoreService {
                 .toList();
     }
 
+    @Transactional
     public StoreResponseDTO createStore(StoreRequestDTO data) {
         Store newStore = new Store();
         newStore.setName(data.name());
@@ -31,12 +33,12 @@ public class StoreService {
         return new StoreResponseDTO(saved);
     }
 
+    @Transactional
     public StoreResponseDTO updateStore(StoreRequestDTO data, UUID id) {
         Store store = findOrThrow(id);
         store.setName(data.name());
         store.setSlug(toSlug(data.name()));
-        Store saved = repository.save(store);
-        return new StoreResponseDTO(saved);
+        return new StoreResponseDTO(store);
     }
 
     public StoreResponseDTO getStore(UUID id) {

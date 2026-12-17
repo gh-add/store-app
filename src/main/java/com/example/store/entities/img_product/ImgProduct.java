@@ -13,7 +13,7 @@ import java.util.UUID;
 @AllArgsConstructor
 public class ImgProduct {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     private String url;

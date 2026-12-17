@@ -4,6 +4,7 @@ import com.example.store.entities.section.*;
 import com.example.store.entities.store.Store;
 import com.example.store.repositories.SectionRepository;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +26,7 @@ public class SectionService {
                 .toList();
     }
 
+    @Transactional
     public SectionResponseDTO createSection(SectionRequestDTO data) {
         Section newSection = new Section();
         Store store = storeService.findOrThrow(data.store_id());
@@ -35,12 +37,12 @@ public class SectionService {
         return new SectionResponseDTO(saved);
     }
 
+    @Transactional
     public SectionResponseDTO updateSection(SectionRequestDTO data, UUID id) {
         Section section = findOrThrow(id);
         section.setName(data.name());
         section.setSlug(toSlug(data.name()));
-        Section saved = repository.save(section);
-        return new SectionResponseDTO(saved);
+        return new SectionResponseDTO(section);
     }
 
     public SectionResponseDTO getSection(UUID sectionId) {

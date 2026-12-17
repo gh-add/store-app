@@ -45,8 +45,9 @@ public class ProductService {
         product.setInventory(data.inventory());
         product.setActive(data.active() == null || data.active());
 
-        Product saved = repository.save(product);
         imgService.syncImages(product, data.images());
+        Product saved = repository.save(product);
+
         return new ProductDetailsDTO(saved);
     }
 
@@ -62,7 +63,8 @@ public class ProductService {
         product.setInventory(data.inventory());
 
         imgService.syncImages(product, data.images());
-        return new ProductDetailsDTO(product);
+        Product saved = repository.save(product);
+        return new ProductDetailsDTO(saved);
     }
 
 
@@ -82,7 +84,7 @@ public class ProductService {
         findOrThrow(productId).status();
     }
 
-    private Product findOrThrow(UUID id){
+    public Product findOrThrow(UUID id){
         return repository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Product not found: " + id));
     }
