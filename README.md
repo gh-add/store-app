@@ -1,21 +1,19 @@
-
 [JAVA__BADGE]: https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk&logoColor=white
-[SPRING__BADGE]:https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?style=for-the-badge&logo=springboot&logoColor=white
-[POSTGRESQL__BADGE]:https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white
-[DOCKER__BADGE]:https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
-[AWS__BADGE]:https://img.shields.io/badge/AWS_S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white
+[SPRING__BADGE]: https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?style=for-the-badge&logo=springboot&logoColor=white
+[POSTGRESQL__BADGE]: https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white
+[DOCKER__BADGE]: https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
+[AWS__BADGE]: https://img.shields.io/badge/AWS_S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white
+
 <h1 align="center" style="font-weight: bold;">store-app</h1>
 
 <div align="center">
+
 ![java][JAVA__BADGE]
 ![springboot][SPRING__BADGE]
 ![postgresql][POSTGRESQL__BADGE]
 ![docker][DOCKER__BADGE]
 ![aws s3][AWS__BADGE]
-</div>
 
-<div align="center">
-[Sobre](#sobre) • [Tecnologias](#tecnologias) • [Como rodar o projeto?](#como-rodar-o-projeto) • [Endpoints](#endpoints) • [Licença](#licença)
 </div>
 
 <p align="center">
