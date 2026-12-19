@@ -3,19 +3,33 @@ package com.example.store.service;
 import com.example.store.entities.img_product.*;
 import com.example.store.entities.product.Product;
 import com.example.store.repositories.ImgProductRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.GetUrlRequest;
+import software.amazon.awssdk.services.s3.model.PutObjectRequest;
+import software.amazon.awssdk.core.sync.RequestBody;
 
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class ImgProductService {
+
+    @Value("${aws.bucket.name}")
+    private String bucketName;
+
+    private final S3Client s3Client;
     private final ImgProductRepository repository;
 
+    @Transactional
     public void syncImages(Product product, List<ImgProductRequestDTO> requestedImages) {
         if (requestedImages == null) return;
         validate(requestedImages);
@@ -81,7 +95,7 @@ public class ImgProductService {
                 .filter(image -> Boolean.TRUE.equals(image.principal()))
                 .count();
         if (principalCount != 1) {
-            throw new IllegalArgumentException("Deve haver exatamente uma imagem principal");
+            throw new IllegalArgumentException("There must be exactly one primary image");
         }
 
         List<UUID> idsSent = requestedImages.stream()
@@ -89,11 +103,27 @@ public class ImgProductService {
                 .filter(Objects::nonNull)
                 .toList();
         if (idsSent.size() != new HashSet<>(idsSent).size()) {
-            throw new IllegalArgumentException("Há ids de imagem repetidos");
+            throw new IllegalArgumentException("Duplicate image IDs are not allowed");
         }
     }
 
-    private String uploadIMG(MultipartFile file) {
-        return "Photo";   // to be built
+    private String uploadIMG(MultipartFile multipartFile) {
+        String fileName = UUID.randomUUID() + "-" + multipartFile.getOriginalFilename();
+        try {
+            PutObjectRequest putOb = PutObjectRequest.builder()
+                    .bucket(bucketName)
+                    .key(fileName)
+                    .contentType(multipartFile.getContentType())
+                    .build();
+            s3Client.putObject(putOb, RequestBody.fromBytes(multipartFile.getBytes()));
+            GetUrlRequest request = GetUrlRequest.builder()
+                    .bucket(bucketName)
+                    .key(fileName)
+                    .build();
+            return s3Client.utilities().getUrl(request).toString();
+        } catch (Exception e){
+            log.error("Error to upload image: {} ", e.getMessage());
+            return "";
+        }
     }
 }

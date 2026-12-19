@@ -32,12 +32,15 @@ public class ProductController {
         return ResponseEntity.ok(service.getProductDetail(id));
     }
 
-    @PostMapping
+    @PostMapping(consumes = "multipart/form-data")
     public ResponseEntity<ProductDetailsDTO> createProduct(@RequestBody @Valid ProductRequestDTO data) {
         return ResponseEntity.ok(service.createProduct(data));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(
+            value = "/{id}",
+            consumes = "multipart/form-data"
+    )
     public ResponseEntity<ProductDetailsDTO> updateProduct(@PathVariable UUID id, @RequestBody @Valid ProductRequestDTO data){
         return ResponseEntity.ok(service.updateProduct(data, id));
     }
